@@ -1,0 +1,142 @@
+/* ===========================
+   CSS Variables
+   =========================== */
+:root {
+  --font-body: system-ui, sans-serif;
+  --color-bg: #ffffff;
+  --color-text: #222222;
+  --color-primary: #0055aa;
+  --color-primary-hover: #003d7a;
+  --spacing: 1rem;
+  --max-width: 900px;
+}
+
+/* ===========================
+   Reset & Base
+   =========================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover,
+a:focus {
+  color: var(--color-primary-hover);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ===========================
+   Layout
+   =========================== */
+header,
+main,
+footer {
+  max-width: var(--max-width);
+  margin: auto;
+  padding: var(--spacing);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--spacing);
+}
+
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 0.5rem;
+  z-index: 100;
+}
+.skip-link:focus {
+  top: 0;
+}
+
+/* ===========================
+   About Section
+   =========================== */
+.about-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+}
+@media (min-width: 600px) {
+  .about-container {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* ===========================
+   Projects Section
+   =========================== */
+.projects-grid {
+  display: grid;
+  gap: var(--spacing);
+}
+@media (min-width: 600px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.project-card {
+  border: 1px solid #ddd;
+  border-radius: 0.5rem;
+  padding: var(--spacing);
+  background: #fafafa;
+}
+.project-card h3 {
+  margin-bottom: 0.5rem;
+}
+.project-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-weight: bold;
+}
+
+/* ===========================
+   Footer
+   =========================== */
+footer {
+  text-align: center;
+  font-size: 0.9rem;
+  border-top: 1px solid #ddd;
+  margin-top: 2rem;
+  padding-top: 1rem;
+}
+
+.about-container img {
+  width: 120px;   /* adjust as needed */
+  height: auto;   /* keeps proportions */
+  border-radius: 10%; /* optional: makes it circular */
+}
